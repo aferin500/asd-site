@@ -12,14 +12,33 @@
   <!-- HEADER -->
   <header class="hud-header">
     <div class="header-inner">
-      <div class="brand">
-        <div class="logo-ring">
-          <img src="img/logo.jpg" alt="ASD Logo" onerror="this.style.display='none'; this.parentNode.classList.add('logo-fallback');" />
-          <span class="logo-initials">ASD</span>
+      <div class="brand-group">
+        <div class="brand">
+          <div class="logo-ring">
+            <img src="img/logo.jpg" alt="ASD Logo" onerror="this.style.display='none'; this.parentNode.classList.add('logo-fallback');" />
+            <span class="logo-initials">ASD</span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">ALEX SIN DOLOR</div>
+            <div class="brand-sub" aria-label="ПРОГРАММЫ">
+              <span>П</span><span>Р</span><span>О</span><span>Г</span><span>Р</span><span>А</span><span>М</span><span>М</span><span>Ы</span>
+            </div>
+          </div>
         </div>
-        <div class="brand-text">
-          <div class="brand-title">ALEX SIN DOLOR</div>
-          <div class="brand-sub">программы</div>
+
+        <div class="theme-switcher" id="theme-switcher">
+          <button class="theme-btn" id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false">Тема</button>
+          <div class="theme-menu hidden" id="theme-menu" role="menu">
+            <button class="theme-option active" type="button" data-theme-value="cyan" role="menuitem">
+              <span class="theme-swatch swatch-cyan"></span>Циан
+            </button>
+            <button class="theme-option" type="button" data-theme-value="pink" role="menuitem">
+              <span class="theme-swatch swatch-pink"></span>Розовая
+            </button>
+            <button class="theme-option" type="button" data-theme-value="gold" role="menuitem">
+              <span class="theme-swatch swatch-gold"></span>Золотая
+            </button>
+          </div>
         </div>
       </div>
 
