@@ -141,6 +141,7 @@ modalOverlay.addEventListener("click", e => {
 
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
+    if (btn.dataset.empty === "true") return;
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     activeFilter = {

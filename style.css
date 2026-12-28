@@ -369,7 +369,7 @@ body {
   letter-spacing: 2px;
   color: var(--cyan);
   text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.4);
-  margin-bottom: 22px;
+  margin-bottom: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
@@ -385,7 +385,7 @@ body {
   display: flex;
   flex-direction: column;
   text-align: left;
-  font-size: calc(0.36em + 2.5px);
+  font-size: calc(0.36em + 5px);
   line-height: 1.1;
   letter-spacing: 0.5px;
 }
@@ -405,8 +405,11 @@ body {
 
 .hero-player {
   flex: 0 0 auto;
-  width: clamp(200px, 21vw, 250px);
+  align-self: stretch;
+  height: auto;
+  width: auto;
   aspect-ratio: 16 / 9;
+  margin: -20px -20px -20px 0;
   border: 1px solid var(--cyan-dim);
   background: var(--panel-alt);
   position: relative;
@@ -470,6 +473,8 @@ body {
   }
 
   .hero-player {
+    align-self: auto;
+    margin: 0;
     width: min(320px, 100%);
   }
 }
