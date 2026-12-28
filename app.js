@@ -172,7 +172,7 @@ const themeMenu = document.getElementById("theme-menu");
 const themeOptions = document.querySelectorAll(".theme-option");
 
 function applyTheme(theme) {
-  const validTheme = ["cyan", "pink", "gold"].includes(theme) ? theme : "cyan";
+  const validTheme = ["cyan", "pink", "gold", "beige"].includes(theme) ? theme : "cyan";
   if (validTheme === "cyan") {
     document.documentElement.removeAttribute("data-theme");
   } else {

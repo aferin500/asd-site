@@ -13,6 +13,7 @@
   --gold-dim: rgba(var(--accent2-rgb), 0.45);
   --text: #e6f7fa;
   --text-muted: #8aaab3;
+  --title-color: #ffffff;
   --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
@@ -41,6 +42,21 @@
   --gold: #ffe082;
   --text: #fdf7e6;
   --text-muted: #bfa97a;
+}
+
+[data-theme="beige"] {
+  --bg: #f5efe6;
+  --panel: #ebe2d3;
+  --panel-alt: #faf6f0;
+  --header-bg: rgba(245, 239, 230, 0.94);
+  --logo-bg: #e6dac6;
+  --accent-rgb: 138, 90, 43;
+  --accent2-rgb: 176, 114, 34;
+  --cyan: #8a5a2b;
+  --gold: #b07222;
+  --text: #2c2218;
+  --text-muted: #6e5d4b;
+  --title-color: #2c2218;
 }
 
 * {
@@ -153,7 +169,7 @@ body {
   font-size: 20px;
   font-weight: 900;
   letter-spacing: 2px;
-  color: #ffffff;
+  color: var(--title-color);
 }
 
 .brand-sub {
@@ -162,7 +178,7 @@ body {
   width: 100%;
   font-size: 15px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--title-color);
   line-height: 1.2;
   margin-top: 2px;
 }
@@ -174,7 +190,7 @@ body {
 .theme-btn {
   background: rgba(var(--accent-rgb), 0.12);
   border: 2px solid var(--cyan);
-  color: #ffffff;
+  color: var(--title-color);
   padding: 10px 24px;
   font-family: var(--font-display);
   font-size: 16px;
@@ -256,6 +272,10 @@ body {
 
 .swatch-gold {
   background: #ffcc33;
+}
+
+.swatch-beige {
+  background: #e8dcc8;
 }
 
 .hud-nav {
@@ -370,7 +390,7 @@ body {
 .filter-btn.active {
   background: rgba(var(--accent-rgb), 0.16);
   border-color: var(--cyan);
-  color: #ffffff;
+  color: var(--title-color);
   box-shadow: 0 0 12px var(--cyan-glow);
 }
 
@@ -439,7 +459,7 @@ body {
 .card-title {
   font-family: var(--font-display);
   font-size: 17px;
-  color: #ffffff;
+  color: var(--title-color);
   letter-spacing: 1px;
 }
 
@@ -558,7 +578,7 @@ body {
 
 .btn-buy:hover {
   background: var(--gold);
-  color: #000000;
+  color: var(--bg);
   box-shadow: 0 0 14px rgba(var(--accent2-rgb), 0.4);
 }
 
@@ -600,7 +620,7 @@ body {
 .step-card h3 {
   font-size: 14px;
   margin-bottom: 6px;
-  color: #ffffff;
+  color: var(--title-color);
 }
 
 .step-card p {
