@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ASD SOFTWARE // Autonomous Software Suite</title>
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <div class="hud-bg-grid"></div>
@@ -61,20 +61,29 @@
     <section class="hero hud-frame">
       <span class="corner tl"></span><span class="corner tr"></span>
       <span class="corner bl"></span><span class="corner br"></span>
-      <h1 class="hero-title">
-        <span class="hero-title-prefix">ASD //</span>
-        <span class="hero-title-lines">
-          <span>Полностью автономные программы для Windows &amp; Android •</span>
-          <span>• Работают без интернета • Без ежемесячных подписок</span>
-        </span>
-      </h1>
+      <div class="hero-left">
+        <h1 class="hero-title">
+          <span class="hero-title-prefix">ASD //</span>
+          <span class="hero-title-lines">
+            <span>Полностью автономные программы для Windows &amp; Android •</span>
+            <span>• Работают без интернета • Без ежемесячных подписок</span>
+          </span>
+        </h1>
 
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter-type="all" data-filter-value="all">ALL</button>
-        <button class="filter-btn" data-filter-type="platform" data-filter-value="windows">WINDOWS]</button>
-        <button class="filter-btn" data-filter-type="platform" data-filter-value="android">ANDROID]</button>
-        <button class="filter-btn" data-filter-type="category" data-filter-value="health">MEDICAL &amp; HEALTH</button>
-        <button class="filter-btn" data-filter-type="category" data-filter-value="tech">TECHNICAL SUITE]</button>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter-type="all" data-filter-value="all">ALL</button>
+          <button class="filter-btn" data-filter-type="platform" data-filter-value="windows">WINDOWS]</button>
+          <button class="filter-btn" data-filter-type="platform" data-filter-value="android">ANDROID]</button>
+          <button class="filter-btn" data-filter-type="category" data-filter-value="health">MEDICAL &amp; HEALTH</button>
+          <button class="filter-btn" data-filter-type="category" data-filter-value="tech">TECHNICAL SUITE]</button>
+        </div>
+      </div>
+
+      <div class="hero-player" id="hero-player" data-youtube-id="iIMPAM6YDaA">
+        <button class="hero-player-btn" id="hero-player-btn" type="button" aria-label="Смотреть видео на YouTube">
+          <span class="hero-play-icon" aria-hidden="true">&#9654;</span>
+          <span class="hero-play-label">ВИДЕО // YOUTUBE</span>
+        </button>
       </div>
     </section>
 
@@ -147,6 +156,6 @@
   <!-- TOAST -->
   <div id="toast" class="toast hidden">SHA-256 скопирован в буфер обмена</div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

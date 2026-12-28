@@ -215,5 +215,16 @@ document.addEventListener("keydown", e => {
   }
 });
 
+const heroPlayer = document.getElementById("hero-player");
+const heroPlayerBtn = document.getElementById("hero-player-btn");
+
+if (heroPlayer && heroPlayerBtn) {
+  heroPlayerBtn.addEventListener("click", () => {
+    const videoId = heroPlayer.dataset.youtubeId;
+    if (!videoId) return;
+    heroPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
+}
+
 applyTheme(localStorage.getItem("asd-theme") || "cyan");
 init();

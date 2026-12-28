@@ -348,9 +348,18 @@ body {
 
 /* HERO */
 .hero {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: left;
   margin-bottom: 32px;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.06) 0%, var(--panel) 100%);
+}
+
+.hero-left {
+  flex: 1;
+  min-width: 0;
 }
 
 .hero h1 {
@@ -363,7 +372,7 @@ body {
   margin-bottom: 22px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 16px;
   flex-wrap: wrap;
 }
@@ -376,7 +385,7 @@ body {
   display: flex;
   flex-direction: column;
   text-align: left;
-  font-size: 0.36em;
+  font-size: calc(0.36em + 2.5px);
   line-height: 1.1;
   letter-spacing: 0.5px;
 }
@@ -390,8 +399,79 @@ body {
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.hero-player {
+  flex: 0 0 auto;
+  width: clamp(200px, 21vw, 250px);
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--cyan-dim);
+  background: var(--panel-alt);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 14px var(--cyan-glow);
+}
+
+.hero-player-btn {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(var(--accent-rgb), 0.14) 0%, transparent 75%);
+  border: none;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hero-player-btn:hover {
+  background: radial-gradient(circle at center, rgba(var(--accent-rgb), 0.26) 0%, transparent 80%);
+}
+
+.hero-play-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  padding-left: 3px;
+  box-shadow: 0 0 12px var(--cyan-glow);
+}
+
+.hero-play-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--cyan);
+}
+
+.hero-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-player {
+    width: min(320px, 100%);
+  }
 }
 
 .filter-btn {
