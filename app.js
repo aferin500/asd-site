@@ -220,6 +220,23 @@ const heroPlayer = document.getElementById("hero-player");
 const heroPlayerBtn = document.getElementById("hero-player-btn");
 
 if (heroPlayer && heroPlayerBtn) {
+  const syncHeroPlayerWidth = () => {
+    if (window.innerWidth <= 900) {
+      heroPlayer.style.width = "";
+      return;
+    }
+    const h = heroPlayer.clientHeight;
+    if (h > 0) {
+      heroPlayer.style.width = Math.round((h * 16) / 9) + "px";
+    }
+  };
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(syncHeroPlayerWidth).observe(heroPlayer);
+  }
+  window.addEventListener("resize", syncHeroPlayerWidth);
+  syncHeroPlayerWidth();
+
   heroPlayerBtn.addEventListener("click", () => {
     const videoId = heroPlayer.dataset.youtubeId;
     if (!videoId) return;
