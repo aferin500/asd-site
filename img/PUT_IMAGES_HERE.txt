@@ -1,0 +1,7 @@
+Положите сюда logo.jpg и скриншоты программ:
+- logo.jpg
+- asd-nutri.jpg
+- asd-cyber-lab.jpg
+- asd-cyber-info.jpg
+- asd-cyber-clipboard.jpg
+- asd-cyber-reactor.jpg

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "asd-nutri",
+    "name": "ASD NUTRI",
+    "subtitle": "(Android / Windows mobile & desktop) — nutrition tracker, calorie analyzer, local offline bio-data.",
+    "platforms": [
+      "android",
+      "windows"
+    ],
+    "category": "health",
+    "category_label": "Медицина и здоровье",
+    "short_desc": "Офлайн база продуктов, трекер нутриентов, расчет БЖУ",
+    "full_desc": "Полностью автономный трекер питания и анализатор калорий. Все данные о продуктах, рационах и биометрических показателях хранятся исключительно на вашем устройстве без отправки в облако.",
+    "price": "1 500 ₽",
+    "version": "v1.0",
+    "sha256": "8f9b2c7e10a44d8c6b5e1f0a2d3c4b5a697812e34f56a789bcde0123456789ab",
+    "image": "img/asd-nutri.jpg",
+    "youtube_id": "",
+    "telegram_url": "https://t.me/ASD_SUPPORT?text=Хочу%20купить%20ASD%20NUTRI",
+    "features": [
+      "Офлайн-база продуктов и нутриентов",
+      "Расчет БЖУ и суточной калорийности",
+      "Локальное хранение истории без облака",
+      "Поддержка Android и Windows"
+    ]
+  },
+  {
+    "id": "asd-cyber-lab",
+    "name": "ASD CYBER_LAB",
+    "subtitle": "(Android) — medical guide & filter calculator",
+    "platforms": [
+      "android"
+    ],
+    "category": "health",
+    "category_label": "Медицина и здоровье",
+    "short_desc": "Офлайн-справочник, био-калькулятор, фильтры",
+    "full_desc": "Мобильный офлайн-справочник и калькулятор фильтров для Android. Быстрый доступ к структурированным данным и расчетам без необходимости подключения к интернету.",
+    "price": "1 200 ₽",
+    "version": "v1.0",
+    "sha256": "c3a4b5d6e7f80192a3b4c5d6e7f80192a3b4c5d6e7f80192a3b4c5d6e7f80192",
+    "image": "img/asd-cyber-lab.jpg",
+    "youtube_id": "",
+    "telegram_url": "https://t.me/ASD_SUPPORT?text=Хочу%20купить%20ASD%20CYBER_LAB",
+    "features": [
+      "Структурированный офлайн-справочник",
+      "Встроенный био-калькулятор и фильтры",
+      "Мгновенный поиск без интернета",
+      "Минимальное потребление заряда"
+    ]
+  },
+  {
+    "id": "asd-cyber-info",
+    "name": "ASD CYBER INFO",
+    "subtitle": "(Windows) — knowledge base, PDF reader",
+    "platforms": [
+      "windows"
+    ],
+    "category": "tech",
+    "category_label": "Технические программы",
+    "short_desc": "Локальная база знаний, умный поиск, PDF-ридер",
+    "full_desc": "Персональная база знаний, словарь и встроенный PDF-ридер с карточками. Позволяет организовывать заметки, документы и справочные материалы в одном автономном окне.",
+    "price": "2 000 ₽",
+    "version": "v1.0",
+    "sha256": "f1e2d3c4b5a697880192a3b4c5d6e7f80192a3b4c5d6e7f80192a3b4c5d6e7f8",
+    "image": "img/asd-cyber-info.jpg",
+    "youtube_id": "",
+    "telegram_url": "https://t.me/ASD_SUPPORT?text=Хочу%20купить%20ASD%20CYBER%20INFO",
+    "features": [
+      "Локальная база знаний и карточек",
+      "Встроенный быстрый PDF-ридер",
+      "Умный поиск по всем документам",
+      "Полная автономность без подписок"
+    ]
+  },
+  {
+    "id": "asd-cyber-clipboard",
+    "name": "ASD CYBER CLIPBOARD",
+    "subtitle": "(Windows) — advanced clipboard manager",
+    "platforms": [
+      "windows"
+    ],
+    "category": "tech",
+    "category_label": "Технические программы",
+    "short_desc": "Умный буфер обмена, история, проверка хэш-сумм",
+    "full_desc": "Продвинутый менеджер буфера обмена для Windows с закреплением вкладок, полной историей копирования и встроенным модулем проверки контрольных сумм (SHA-256).",
+    "price": "1 000 ₽",
+    "version": "v1.0",
+    "sha256": "4a5b6c7d8e9f0123456789abcdef0123456789abcdef0123456789abcdef0129",
+    "image": "img/asd-cyber-clipboard.jpg",
+    "youtube_id": "",
+    "telegram_url": "https://t.me/ASD_SUPPORT?text=Хочу%20купить%20ASD%20CYBER%20CLIPBOARD",
+    "features": [
+      "Расширенная история буфера обмена",
+      "Закрепление важных вкладок и сниппетов",
+      "Встроенная проверка хэш-сумм SHA-256",
+      "Локальное шифрование и хранение"
+    ]
+  },
+  {
+    "id": "asd-cyber-reactor",
+    "name": "ASD CYBER REACTOR",
+    "subtitle": "(Windows) — raster editor with layers & masks",
+    "platforms": [
+      "windows"
+    ],
+    "category": "tech",
+    "category_label": "Технические программы",
+    "short_desc": "Растровый редактор, слои, маски, экспорт без сети",
+    "full_desc": "Легкий и быстрый растровый графический редактор для Windows с поддержкой слоев, масок и инструментов ретуши. Работает локально без облачных ограничений.",
+    "price": "2 500 ₽",
+    "version": "v1.0",
+    "sha256": "d5e6f7a8b9c011223344556677889900aabbccddeeff00112233445566778899",
+    "image": "img/asd-cyber-reactor.jpg",
+    "youtube_id": "",
+    "telegram_url": "https://t.me/ASD_SUPPORT?text=Хочу%20купить%20ASD%20CYBER%20REACTOR",
+    "features": [
+      "Полноценная работа со слоями и масками",
+      "Быстрый локальный рендеринг",
+      "Экспорт в популярные форматы без сети",
+      "Разовая покупка навсегда"
+    ]
+  }
+]

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASD SOFTWARE // Autonomous Software Suite</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="hud-bg-grid"></div>
+
+  <!-- HEADER -->
+  <header class="hud-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-ring">
+          <img src="img/logo.jpg" alt="ASD Logo" onerror="this.style.display='none'; this.parentNode.classList.add('logo-fallback');" />
+          <span class="logo-initials">ASD</span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">ASD SOFTWARE</div>
+          <div class="brand-sub">ASD CYBERNETICS</div>
+        </div>
+      </div>
+
+      <nav class="hud-nav">
+        <button class="nav-btn active" data-quick-filter="all">WINDOWS // ANDROID</button>
+        <button class="nav-btn" data-quick-filter="health">HEALTH &amp; MEDICAL</button>
+        <button class="nav-btn" data-quick-filter="tech">TECHNICAL PROGRAMS</button>
+        <a class="nav-btn nav-link" href="#how-to-buy">HOW TO BUY [TG]</a>
+        <a class="nav-btn nav-link" href="#verify">VERIFY / SHA-256</a>
+      </nav>
+    </div>
+    <div class="status-strip">
+      <span>GITHUB PAGES // DEPLOYED v2.6 // AUTONOMOUS</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero hud-frame">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <h1>ASD // AUTONOMOUS SOFTWARE SUITE</h1>
+      <p class="hero-sub">Полностью автономные программы для Windows &amp; Android • 100% Offline • Без подписок</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter-type="all" data-filter-value="all">ALL</button>
+        <button class="filter-btn" data-filter-type="platform" data-filter-value="windows">WINDOWS]</button>
+        <button class="filter-btn" data-filter-type="platform" data-filter-value="android">ANDROID]</button>
+        <button class="filter-btn" data-filter-type="category" data-filter-value="health">MEDICAL &amp; HEALTH</button>
+        <button class="filter-btn" data-filter-type="category" data-filter-value="tech">TECHNICAL SUITE]</button>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTIONS (rendered dynamically from programs.json) -->
+    <section id="section-health" class="catalog-section">
+      <h2 class="section-title">МЕДИЦИНА И ЗДОРОВЬЕ / MEDICAL &amp; HEALTH</h2>
+      <div id="grid-health" class="cards-grid grid-2"></div>
+    </section>
+
+    <section id="section-tech" class="catalog-section">
+      <h2 class="section-title">ТЕХНИЧЕСКИЕ ПРОГРАММЫ / TECHNICAL PROGRAMS</h2>
+      <div id="grid-tech" class="cards-grid grid-3"></div>
+    </section>
+
+    <!-- HOW TO BUY -->
+    <section id="how-to-buy" class="info-section hud-frame">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <h2 class="section-title">КАК КУПИТЬ / HOW TO BUY [TG]</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Выберите программу</h3>
+          <p>Откройте карточку нужного софта, посмотрите описание или встроенное видео-демо прямо на сайте.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Оплатите в Telegram</h3>
+          <p>Нажмите «Купить в Telegram» — откроется чат с поддержкой или ботом с готовым названием выбранной программы.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Запускайте локально</h3>
+          <p>Получите установщик (EXE / APK) и ключ. Проверьте SHA-256 и работайте полностью офлайн без подписок.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFY SHA-256 -->
+    <section id="verify" class="info-section hud-frame">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <h2 class="section-title">ПРОВЕРКА ЦЕЛОСТНОСТИ / VERIFY SHA-256</h2>
+      <p class="verify-text">
+        После скачивания файла вы можете убедиться, что он не был изменен. Выполните команду в терминале и сравните полученную строку с хэш-суммой под нужной программой:
+      </p>
+      <div class="code-box">
+        <code>Windows (PowerShell): Get-FileHash .\installer.exe -Algorithm SHA256</code>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="hud-footer">
+    <span>GITHUB PAGES // HOSTED SECURELY</span>
+    <span>© 2026 ASD CYBERNETICS</span>
+    <a href="https://t.me/ASD_SUPPORT" target="_blank" rel="noopener noreferrer">TG: @ASD_SUPPORT</a>
+  </footer>
+
+  <!-- MODAL (DETAILS + EMBEDDED YOUTUBE) -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-window hud-frame">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <button id="modal-close" class="modal-close" aria-label="Закрыть">[ X ]</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden">SHA-256 скопирован в буфер обмена</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
