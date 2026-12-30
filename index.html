@@ -4,9 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ASD SOFTWARE // Autonomous Software Suite</title>
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <!-- SHARED SVG DEFS FOR CYBERPUNK HUD CARDS -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="hudGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="var(--cyan, #00e5ff)" />
+        <stop offset="50%" stop-color="#6366f1" />
+        <stop offset="100%" stop-color="var(--purple, #a855f7)" />
+      </linearGradient>
+      <linearGradient id="hudGradPreview" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="var(--purple, #a855f7)" />
+        <stop offset="50%" stop-color="var(--cyan, #00e5ff)" />
+        <stop offset="100%" stop-color="var(--purple, #a855f7)" />
+      </linearGradient>
+      <linearGradient id="hudGradGoldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="var(--gold, #ffcc33)" stop-opacity="0.24" />
+        <stop offset="100%" stop-color="var(--gold, #ffcc33)" stop-opacity="0.06" />
+      </linearGradient>
+      <linearGradient id="hudGradCyanFill" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="var(--cyan, #00e5ff)" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="var(--cyan, #00e5ff)" stop-opacity="0.04" />
+      </linearGradient>
+      <filter id="hudNeonGlow" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="2.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
   <div class="hud-bg-grid"></div>
 
   <!-- HEADER -->
@@ -192,6 +225,6 @@
     </svg>
   </button>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
