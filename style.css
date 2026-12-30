@@ -623,12 +623,13 @@ body.theme-beige .program-card,
   position: absolute;
   top: 8.6%;
   left: 10.2%;
-  width: 28%;
+  width: 43.8%;
   height: 5.5%;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   font-family: var(--font-card-display);
-  font-size: 4.1cqw;
+  font-size: clamp(12px, 4.2cqw, 20px);
   font-weight: 800;
   color: #ffffff;
   letter-spacing: 0.03em;
@@ -640,8 +641,8 @@ body.theme-beige .program-card,
 .slot-version {
   position: absolute;
   top: 9.7%;
-  left: 38.8%;
-  width: 7.4%;
+  left: 55.0%;
+  width: 8.8%;
   height: 3.3%;
   display: flex;
   align-items: center;
@@ -651,25 +652,6 @@ body.theme-beige .program-card,
   font-weight: 700;
   color: var(--cyan);
   white-space: nowrap;
-}
-
-.slot-platforms {
-  position: absolute;
-  top: 8.6%;
-  left: 51.5%;
-  width: 14.5%;
-  height: 5.5%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5cqw;
-  color: var(--cyan);
-}
-
-.slot-platforms svg {
-  width: 4.2cqw;
-  height: 4.2cqw;
-  filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.6));
 }
 
 .slot-price {

@@ -76,21 +76,15 @@ function matchFilter(p) {
   return haystack.includes(q);
 }
 
-const SVG_WINDOWS = `<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Windows" role="img"><path d="M3 5.5L10.5 4.4v6.9H3V5.5zm8.6-1.3L21 2.8v8.5h-9.4V4.2zM3 12.6h7.5v7L3 18.5v-5.9zm8.6 0H21v8.6l-9.4-1.4v-7.2z"/></svg>`;
-const SVG_ANDROID = `<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Android" role="img"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>`;
 const SVG_CHECK = `<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.2l3.1 3.1 6.5-6.6"/></svg>`;
 
 function createCard(p) {
   const platforms = Array.isArray(p.platforms) ? p.platforms : [];
-  const platformIcons = [
-    platforms.includes("android") ? SVG_ANDROID : "",
-    platforms.includes("windows") ? SVG_WINDOWS : ""
-  ].join("");
-
   const hasAndroid = platforms.includes("android");
   const hasWindows = platforms.includes("windows");
   const isSoon = Array.isArray(p.tags) && p.tags.includes("soon");
   const priceLabel = isSoon ? "СКОРО" : p.price;
+  const offlineLabel = p.offline_badge || "100% OFFLINE";
 
   const imgHtml = p.image
     ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='<div class=\\'thumb-placeholder\\'>PREVIEW<br>${p.name}</div>'" />`
@@ -109,7 +103,6 @@ function createCard(p) {
   card.innerHTML = `
     <div class="slot-name" title="${p.name}">${p.name}</div>
     <div class="slot-version">${p.version}</div>
-    <div class="slot-platforms">${platformIcons}</div>
     <div class="slot-price">${priceLabel}</div>
 
     <div class="slot-preview" role="button" tabindex="0" aria-label="Смотреть демо ${p.name}">
@@ -120,9 +113,9 @@ function createCard(p) {
       </div>
     </div>
 
-    <div class="slot-badge slot-badge-android ${hasAndroid ? "" : "is-inactive"}">${hasAndroid ? "ANDROID" : "—"}</div>
-    <div class="slot-badge slot-badge-windows ${hasWindows ? "" : "is-inactive"}">${hasWindows ? "WINDOWS" : "—"}</div>
-    <div class="slot-badge slot-badge-offline">100% OFFLINE</div>
+    <div class="slot-badge slot-badge-android">${hasAndroid ? "ANDROID" : ""}</div>
+    <div class="slot-badge slot-badge-windows">${hasWindows ? "WINDOWS" : ""}</div>
+    <div class="slot-badge slot-badge-offline">${offlineLabel}</div>
 
     <ul class="slot-features">${featureItems}</ul>
     <div class="slot-meta">РАЗМЕР: ${sizeText} &nbsp;|&nbsp; ОБНОВЛЕНО: ${updatedText}</div>
