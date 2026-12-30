@@ -9,6 +9,10 @@ const sectionTech = document.getElementById("section-tech");
 const modalOverlay = document.getElementById("modal-overlay");
 const modalBody = document.getElementById("modal-body");
 const modalClose = document.getElementById("modal-close");
+const videoModalOverlay = document.getElementById("video-modal-overlay");
+const videoModalBody = document.getElementById("video-modal-body");
+const videoModalClose = document.getElementById("video-modal-close");
+const backToTopBtn = document.getElementById("back-to-top");
 const toast = document.getElementById("toast");
 const headerStatusText = document.getElementById("header-status-text");
 const programSearch = document.getElementById("program-search");
@@ -72,42 +76,91 @@ function matchFilter(p) {
   return haystack.includes(q);
 }
 
+const SVG_WINDOWS = `<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Windows" role="img"><path d="M3 5.5L10.5 4.4v6.9H3V5.5zm8.6-1.3L21 2.8v8.5h-9.4V4.2zM3 12.6h7.5v7L3 18.5v-5.9zm8.6 0H21v8.6l-9.4-1.4v-7.2z"/></svg>`;
+const SVG_ANDROID = `<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Android" role="img"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>`;
+const SVG_CHECK = `<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.2l3.1 3.1 6.5-6.6"/></svg>`;
+
 function createCard(p) {
-  const badges = p.platforms.map(pl => `<span class="badge">${pl}</span>`).join("");
+  const platforms = Array.isArray(p.platforms) ? p.platforms : [];
+  const platformIcons = [
+    platforms.includes("android") ? SVG_ANDROID : "",
+    platforms.includes("windows") ? SVG_WINDOWS : ""
+  ].join("");
+
+  const tagBadges = [
+    platforms.includes("android") ? `<span class="tag-pill tag-android">ANDROID</span>` : "",
+    platforms.includes("windows") ? `<span class="tag-pill tag-windows">WINDOWS</span>` : "",
+    `<span class="tag-pill tag-offline">100% OFFLINE</span>`
+  ].join("");
+
   const imgHtml = p.image
-    ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='<div class=\'thumb-placeholder\'>NO IMAGE<br>${p.name}</div>'" />`
+    ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='<div class=\\'thumb-placeholder\\'>PREVIEW<br>${p.name}</div>'" />`
     : `<div class="thumb-placeholder">PREVIEW<br>${p.name}</div>`;
+
+  const featureItems = (p.short_features || p.features || [])
+    .slice(0, 4)
+    .map(f => `<li><span class="feature-check">${SVG_CHECK}</span><span>${f}</span></li>`)
+    .join("");
+
+  const sizeText = p.size || "—";
+  const updatedText = p.updated || "2026";
 
   const card = document.createElement("article");
   card.className = "program-card";
   card.innerHTML = `
-    <span class="corner tl"></span><span class="corner tr"></span>
-    <span class="corner bl"></span><span class="corner br"></span>
-    <div class="card-top">
-      <div>
-        <div class="card-title-row">
+    <div class="program-card-inner">
+      <span class="card-hatch card-hatch-top" aria-hidden="true"></span>
+      <span class="card-hatch card-hatch-bottom" aria-hidden="true"></span>
+      <span class="card-hatch card-hatch-left" aria-hidden="true"></span>
+      <span class="card-hatch card-hatch-right" aria-hidden="true"></span>
+
+      <div class="card-hud-header">
+        <div class="card-name-capsule">
           <h3 class="card-title">${p.name}</h3>
-          <span class="card-price">${p.price}</span>
+          <span class="card-version">${p.version}</span>
         </div>
-        <div class="card-subtitle">${p.subtitle}</div>
-        <div class="platform-badges">${badges}<span class="badge">${p.version}</span></div>
-        <p class="card-desc">${p.short_desc}</p>
+        <div class="card-platform-icons">${platformIcons}</div>
+        <div class="card-price-box">${p.price}</div>
       </div>
-      <div class="card-thumb" title="Нажмите для подробностей">${imgHtml}</div>
-    </div>
-    <div class="sha-row">
-      <span><strong>SHA-256:</strong> ${p.sha256}</span>
-      <button class="sha-copy" type="button">COPY</button>
-    </div>
-    <div class="card-actions">
-      <a class="btn btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">[КУПИТЬ В TELEGRAM]</a>
-      <button class="btn btn-details" type="button">[ПОДРОБНЕЕ]</button>
+
+      <div class="card-preview-frame">
+        <div class="card-preview" role="button" tabindex="0" aria-label="Смотреть демо ${p.name}">
+          ${imgHtml}
+          <div class="card-play-overlay">
+            <span class="card-play-circle" aria-hidden="true">&#9654;</span>
+            <span class="card-play-text">СМОТРЕТЬ ДЕМО</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-tags-row">${tagBadges}</div>
+
+      <ul class="card-features-list">${featureItems}</ul>
+
+      <div class="card-meta-line">РАЗМЕР: ${sizeText} &nbsp;|&nbsp; ОБНОВЛЕНО: ${updatedText}</div>
+
+      <div class="sha-row">
+        <span class="sha-hash-text" title="${p.sha256}"><strong>SHA-256:</strong> ${p.sha256}</span>
+        <button class="sha-copy" type="button">COPY</button>
+      </div>
+
+      <div class="card-actions">
+        <a class="btn btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">[КУПИТЬ В TELEGRAM]</a>
+        <button class="btn btn-details" type="button">&laquo; [ИНФО] &raquo;</button>
+      </div>
     </div>
   `;
 
+  const previewEl = card.querySelector(".card-preview");
+  previewEl.addEventListener("click", () => openVideoModal(p));
+  previewEl.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openVideoModal(p);
+    }
+  });
   card.querySelector(".sha-copy").addEventListener("click", () => copyText(p.sha256));
   card.querySelector(".btn-details").addEventListener("click", () => openModal(p));
-  card.querySelector(".card-thumb").addEventListener("click", () => openModal(p));
   return card;
 }
 
@@ -159,6 +212,31 @@ function openModal(p) {
 
   modalBody.querySelector("#modal-copy-sha").addEventListener("click", () => copyText(p.sha256));
   modalOverlay.classList.remove("hidden");
+}
+
+function openVideoModal(p) {
+  if (!videoModalOverlay || !videoModalBody) return;
+  if (p.youtube_id) {
+    videoModalBody.innerHTML = `<iframe src="https://www.youtube.com/embed/${p.youtube_id}?autoplay=1&rel=0" title="${p.name} demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  } else {
+    videoModalBody.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:var(--cyan);font-size:14px;">Демо-видео для <strong>&nbsp;${p.name}&nbsp;</strong> скоро появится. Добавьте YouTube ID в поле <strong>&nbsp;youtube_id&nbsp;</strong> в programs.json.</div>`;
+  }
+  videoModalOverlay.classList.remove("hidden");
+}
+
+function closeVideoModal() {
+  if (!videoModalOverlay || !videoModalBody) return;
+  videoModalOverlay.classList.add("hidden");
+  videoModalBody.innerHTML = "";
+}
+
+if (videoModalClose) {
+  videoModalClose.addEventListener("click", closeVideoModal);
+}
+if (videoModalOverlay) {
+  videoModalOverlay.addEventListener("click", e => {
+    if (e.target === videoModalOverlay) closeVideoModal();
+  });
 }
 
 function closeModal() {
@@ -304,9 +382,21 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     closeThemeMenu();
     closeIdeaModal();
+    closeVideoModal();
     closeModal();
   }
 });
+
+if (backToTopBtn) {
+  const toggleBackToTop = () => {
+    backToTopBtn.classList.toggle("visible", window.scrollY > 300);
+  };
+  window.addEventListener("scroll", toggleBackToTop, { passive: true });
+  toggleBackToTop();
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
 
 const heroPlayer = document.getElementById("hero-player");
 const heroPlayerBtn = document.getElementById("hero-player-btn");

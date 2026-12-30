@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ASD SOFTWARE // Autonomous Software Suite</title>
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <div class="hud-bg-grid"></div>
@@ -171,9 +171,27 @@
     </div>
   </div>
 
+  <!-- MODAL (VIDEO DEMO) -->
+  <div id="video-modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Демо-видео">
+    <div class="modal-window hud-frame video-modal-window">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <button id="video-modal-close" class="modal-close" type="button" aria-label="Закрыть">[ X ]</button>
+      <div id="video-modal-body" class="video-modal-body"></div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="toast hidden">SHA-256 скопирован в буфер обмена</div>
 
-  <script src="app.js?v=10"></script>
+  <!-- BACK TO TOP -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="app.js?v=11"></script>
 </body>
 </html>
