@@ -29,7 +29,7 @@
   },
   {
     "id": "asd-cyber-lab",
-    "name": "ASD CYBER_LAB",
+    "name": "ASD LAB",
     "subtitle": "(Android) — medical guide & filter calculator",
     "platforms": [
       "android"
@@ -56,7 +56,7 @@
   },
   {
     "id": "asd-cyber-info",
-    "name": "ASD CYBER INFO",
+    "name": "ASD INFO",
     "subtitle": "(Windows) — knowledge base, PDF reader",
     "platforms": [
       "windows"
@@ -83,7 +83,7 @@
   },
   {
     "id": "asd-cyber-clipboard",
-    "name": "ASD CYBER CLIPBOARD",
+    "name": "ASD CLIPBOARD",
     "subtitle": "(Windows) — advanced clipboard manager",
     "platforms": [
       "windows"
@@ -110,7 +110,7 @@
   },
   {
     "id": "asd-cyber-reactor",
-    "name": "ASD CYBER REACTOR",
+    "name": "ASD REACTOR",
     "subtitle": "(Windows) — raster editor with layers & masks",
     "platforms": [
       "windows"
