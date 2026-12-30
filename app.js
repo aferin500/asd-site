@@ -126,8 +126,8 @@ function createCard(p) {
     </div>
     <button class="slot-sha-copy" type="button">COPY</button>
 
-    <a class="slot-btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">[КУПИТЬ В TELEGRAM]</a>
-    <button class="slot-btn-info" type="button">[ИНФО]</button>
+    <a class="slot-btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">КУПИТЬ В TELEGRAM</a>
+    <button class="slot-btn-info" type="button">ИНФО</button>
   `;
 
   const previewEl = card.querySelector(".slot-preview");
@@ -185,7 +185,7 @@ function openModal(p) {
       <button class="sha-copy" id="modal-copy-sha" type="button">COPY</button>
     </div>
     <div class="card-actions">
-      <a class="btn btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">[КУПИТЬ В TELEGRAM]</a>
+      <a class="btn btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">КУПИТЬ В TELEGRAM</a>
     </div>
   `;
 

@@ -622,6 +622,18 @@ body.theme-beige .program-card,
   background-image: url("img/card_beige.webp");
 }
 
+body.theme-beige .slot-version,
+[data-theme="beige"] .slot-version {
+  color: #fff2dc;
+  text-shadow: 0 0 8px rgba(255, 242, 220, 0.45);
+}
+
+body.theme-beige .slot-price,
+[data-theme="beige"] .slot-price {
+  color: #ffd166;
+  text-shadow: 0 0 10px rgba(255, 209, 102, 0.45);
+}
+
 /* Header Slots */
 .slot-name {
   position: absolute;
