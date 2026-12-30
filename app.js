@@ -1,5 +1,6 @@
 let allPrograms = [];
 let activeFilter = { type: "all", value: "all" };
+let searchQuery = "";
 
 const gridHealth = document.getElementById("grid-health");
 const gridTech = document.getElementById("grid-tech");
@@ -9,16 +10,27 @@ const modalOverlay = document.getElementById("modal-overlay");
 const modalBody = document.getElementById("modal-body");
 const modalClose = document.getElementById("modal-close");
 const toast = document.getElementById("toast");
+const headerStatusText = document.getElementById("header-status-text");
+const programSearch = document.getElementById("program-search");
 
 async function init() {
   try {
     const res = await fetch("programs.json?v=" + Date.now());
     allPrograms = await res.json();
+    updateStatusBar();
     renderCatalog();
   } catch (err) {
     console.error("Ошибка загрузки programs.json:", err);
     gridHealth.innerHTML = "<p>Не удалось загрузить programs.json. Запустите сайт через GitHub Pages или локальный сервер.</p>";
   }
+}
+
+function updateStatusBar() {
+  if (!headerStatusText) return;
+  const readyCount = allPrograms.filter(
+    p => !Array.isArray(p.tags) || !p.tags.includes("soon")
+  ).length;
+  headerStatusText.textContent = `● ${readyCount} программ(ы) готовы  |  Все файлы проверены SHA-256`;
 }
 
 function showToast(msg) {
@@ -34,10 +46,30 @@ function copyText(text) {
 }
 
 function matchFilter(p) {
-  if (activeFilter.type === "all") return true;
-  if (activeFilter.type === "platform") return p.platforms.includes(activeFilter.value);
-  if (activeFilter.type === "category") return p.category === activeFilter.value;
-  return true;
+  let filterOk = true;
+  if (activeFilter.type === "platform") {
+    filterOk = Array.isArray(p.platforms) && p.platforms.includes(activeFilter.value);
+  } else if (activeFilter.type === "category") {
+    filterOk = p.category === activeFilter.value;
+  } else if (activeFilter.type === "tag") {
+    filterOk = Array.isArray(p.tags) && p.tags.includes(activeFilter.value);
+  }
+  if (!filterOk) return false;
+
+  if (!searchQuery) return true;
+  const q = searchQuery.toLowerCase();
+  const haystack = [
+    p.name,
+    p.subtitle,
+    p.short_desc,
+    p.full_desc,
+    ...(Array.isArray(p.features) ? p.features : [])
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  return haystack.includes(q);
 }
 
 function createCard(p) {
@@ -152,20 +184,79 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
   });
 });
 
-document.querySelectorAll("[data-quick-filter]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-quick-filter]").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const val = btn.dataset.quickFilter;
-    if (val === "all") {
-      activeFilter = { type: "all", value: "all" };
-    } else {
-      activeFilter = { type: "category", value: val };
-    }
+if (programSearch) {
+  const onSearchInput = () => {
+    searchQuery = programSearch.value.trim();
     renderCatalog();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  programSearch.addEventListener("input", onSearchInput);
+  programSearch.addEventListener("search", onSearchInput);
+}
+
+const ideaBtn = document.getElementById("idea-btn");
+const ideaModalOverlay = document.getElementById("idea-modal-overlay");
+const ideaModalClose = document.getElementById("idea-modal-close");
+const ideaTextarea = document.getElementById("idea-textarea");
+const ideaCounter = document.getElementById("idea-counter");
+const ideaSendBtn = document.getElementById("idea-send-btn");
+
+function openIdeaModal() {
+  if (!ideaModalOverlay) return;
+  ideaModalOverlay.classList.remove("hidden");
+  if (ideaTextarea) ideaTextarea.focus();
+}
+
+function closeIdeaModal() {
+  if (!ideaModalOverlay) return;
+  ideaModalOverlay.classList.add("hidden");
+}
+
+function updateIdeaCounter() {
+  if (!ideaTextarea || !ideaCounter) return;
+  ideaCounter.textContent = `${ideaTextarea.value.length} / 2000`;
+}
+
+if (ideaBtn) {
+  ideaBtn.addEventListener("click", openIdeaModal);
+}
+if (ideaModalClose) {
+  ideaModalClose.addEventListener("click", closeIdeaModal);
+}
+if (ideaModalOverlay) {
+  ideaModalOverlay.addEventListener("click", e => {
+    if (e.target === ideaModalOverlay) closeIdeaModal();
   });
-});
+}
+if (ideaTextarea) {
+  ideaTextarea.addEventListener("input", updateIdeaCounter);
+}
+if (ideaSendBtn && ideaTextarea) {
+  ideaSendBtn.addEventListener("click", () => {
+    const text = ideaTextarea.value.trim();
+    if (!text) {
+      showToast("Введите текст идеи перед отправкой");
+      ideaTextarea.focus();
+      return;
+    }
+
+    // При желании здесь можно заменить открытие t.me на отправку через fetch()
+    // к безопасному серверному прокси (например, Cloudflare Worker или Formspree),
+    // чтобы не хранить и не раскрывать токен Telegram-бота во фронтенде:
+    // await fetch("https://your-worker.example.workers.dev/idea", {
+    //   method: "POST",
+    //   headers: { "Content-Type": "application/json" },
+    //   body: JSON.stringify({ text })
+    // });
+
+    const url = "https://t.me/ASD_SUPPORT?text=" + encodeURIComponent(text);
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    ideaTextarea.value = "";
+    updateIdeaCounter();
+    closeIdeaModal();
+    showToast("Открыт чат Telegram с вашей идеей");
+  });
+}
 
 const themeSwitcher = document.getElementById("theme-switcher");
 const themeBtn = document.getElementById("theme-btn");
@@ -213,6 +304,8 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     closeThemeMenu();
+    closeIdeaModal();
+    closeModal();
   }
 });
 

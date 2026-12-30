@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ASD SOFTWARE // Autonomous Software Suite</title>
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <div class="hud-bg-grid"></div>
@@ -45,13 +45,13 @@
         </div>
       </div>
 
-      <nav class="hud-nav">
-        <button class="nav-btn active" data-quick-filter="all">WINDOWS // ANDROID</button>
-        <button class="nav-btn" data-quick-filter="health">HEALTH &amp; MEDICAL</button>
-        <button class="nav-btn" data-quick-filter="tech">TECHNICAL PROGRAMS</button>
-        <a class="nav-btn nav-link" href="#how-to-buy">HOW TO BUY [TG]</a>
-        <a class="nav-btn nav-link" href="#verify">VERIFY / SHA-256</a>
-      </nav>
+      <div class="header-actions">
+        <button class="idea-btn" id="idea-btn" type="button">💡 Дать идею разработчику</button>
+        <input class="header-search" id="program-search" type="search" placeholder="Поиск программы..." aria-label="Поиск программы" />
+      </div>
+    </div>
+    <div class="header-status-bar">
+      <div class="header-status-inner" id="header-status-text">● 0 программ(ы) готовы&nbsp;&nbsp;|&nbsp;&nbsp;Все файлы проверены SHA-256</div>
     </div>
   </header>
 
@@ -155,9 +155,25 @@
     </div>
   </div>
 
+  <!-- MODAL (IDEA) -->
+  <div id="idea-modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="idea-modal-title">
+    <div class="modal-window hud-frame idea-modal-window">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <button id="idea-modal-close" class="modal-close" type="button" aria-label="Закрыть">[ X ]</button>
+      <h2 id="idea-modal-title" class="idea-modal-title">💡 ДАТЬ ИДЕЮ РАЗРАБОТЧИКУ</h2>
+      <p class="idea-modal-desc">Опишите новую функцию, программу или улучшение. Сообщение откроется в чате Telegram с разработчиком.</p>
+      <textarea id="idea-textarea" class="idea-textarea" maxlength="2000" rows="6" placeholder="Введите вашу идею..."></textarea>
+      <div class="idea-modal-footer">
+        <span id="idea-counter" class="idea-counter">0 / 2000</span>
+        <button id="idea-send-btn" class="btn btn-buy idea-send-btn" type="button">Отправить в Telegram</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="toast hidden">SHA-256 скопирован в буфер обмена</div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
