@@ -626,14 +626,14 @@ body.theme-beige .program-card,
 .slot-name {
   position: absolute;
   top: 8.6%;
-  left: 10.2%;
-  width: 43.8%;
+  left: 11.5%;
+  width: 42.0%;
   height: 5.5%;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   font-family: var(--font-card-display);
-  font-size: clamp(12px, 4.2cqw, 20px);
+  font-size: clamp(11px, 3.8cqw, 18px);
   font-weight: 800;
   color: #ffffff;
   letter-spacing: 0.03em;
