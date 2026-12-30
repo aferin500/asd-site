@@ -595,12 +595,16 @@ body {
   background: url("img/card_cian.webp") center / 100% 100% no-repeat;
   container-type: inline-size;
   overflow: hidden;
-  transition: transform 0.22s ease, filter 0.22s ease;
+  transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
 }
 
 .program-card:hover {
-  transform: translateY(-3px);
-  filter: drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.28));
+  transform: translateY(-4px);
+  filter: brightness(1.14) saturate(1.28) drop-shadow(0 0 24px rgba(var(--accent-rgb), 0.72));
+  box-shadow:
+    0 0 22px rgba(var(--accent-rgb), 0.55),
+    0 0 48px rgba(var(--accent-rgb), 0.32),
+    inset 0 0 26px rgba(var(--accent-rgb), 0.2);
 }
 
 body.theme-gold .program-card,
