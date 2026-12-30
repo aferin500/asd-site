@@ -109,6 +109,17 @@ function createCard(p) {
   card.className = "program-card";
   card.innerHTML = `
     <div class="program-card-inner">
+      <svg class="card-svg-frame" viewBox="0 0 400 580" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hudGrad-${p.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.7" />
+            <stop offset="50%" stop-color="#6366f1" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.75" />
+          </linearGradient>
+        </defs>
+        <polygon points="16,1 384,1 399,16 399,564 384,579 16,579 1,564 1,16"
+          fill="none" stroke="url(#hudGrad-${p.id})" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+      </svg>
       <span class="card-hatch card-hatch-top" aria-hidden="true"></span>
       <span class="card-hatch card-hatch-bottom" aria-hidden="true"></span>
       <span class="card-hatch card-hatch-left" aria-hidden="true"></span>
@@ -140,13 +151,16 @@ function createCard(p) {
       <div class="card-meta-line">РАЗМЕР: ${sizeText} &nbsp;|&nbsp; ОБНОВЛЕНО: ${updatedText}</div>
 
       <div class="sha-row">
-        <span class="sha-hash-text" title="${p.sha256}"><strong>SHA-256:</strong> ${p.sha256}</span>
+        <div class="sha-hash-text" title="${p.sha256}">
+          <strong>SHA-256:</strong>
+          <span class="sha-hash-val">${p.sha256}</span>
+        </div>
         <button class="sha-copy" type="button">COPY</button>
       </div>
 
       <div class="card-actions">
         <a class="btn btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">[КУПИТЬ В TELEGRAM]</a>
-        <button class="btn btn-details" type="button">&laquo; [ИНФО] &raquo;</button>
+        <button class="btn btn-details" type="button">&laquo;&nbsp;&nbsp;[ИНФО]&nbsp;&nbsp;&raquo;</button>
       </div>
     </div>
   `;
