@@ -127,12 +127,29 @@ function createCard(p) {
 
     <div class="program-card-inner">
       <div class="card-hud-header">
-        <div class="card-name-capsule">
-          <h3 class="card-title">${p.name}</h3>
-          <span class="card-version">${p.version}</span>
+        <div class="card-header-main">
+          <svg class="header-svg-bg" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="8,2 258,2 246,40 2,40 2,8"
+              fill="url(#hudGradCyanFill)" stroke="#00e5ff" stroke-opacity="0.75" stroke-width="1.4"
+              vector-effect="non-scaling-stroke" />
+            <line x1="178" y1="2" x2="166" y2="40" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.3" vector-effect="non-scaling-stroke" />
+            <path d="M52,41 L57,41 L54,44 L49,44 Z M61,41 L66,41 L63,44 L58,44 Z M70,41 L75,41 L72,44 L67,44 Z M79,41 L84,41 L81,44 L76,44 Z"
+              fill="#00e5ff" opacity="0.7" />
+          </svg>
+          <div class="card-name-capsule">
+            <h3 class="card-title">${p.name}</h3>
+            <span class="card-version">${p.version}</span>
+          </div>
+          <div class="card-platform-icons">${platformIcons}</div>
         </div>
-        <div class="card-platform-icons">${platformIcons}</div>
-        <div class="card-price-box">${p.price}</div>
+        <div class="card-price-box">
+          <svg class="header-svg-bg" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="12,2 94,2 98,8 98,34 92,40 2,40"
+              fill="url(#hudGradGoldFill)" stroke="#ffcc33" stroke-width="1.5"
+              vector-effect="non-scaling-stroke" />
+          </svg>
+          <span class="card-price-text">${p.price}</span>
+        </div>
       </div>
 
       <div class="card-preview-frame">
