@@ -4,7 +4,7 @@ from aiogram.filters import CommandStart, CommandObject
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 BOT_TOKEN = "9222981366:AAFFdkT9b9WqjXsQUhjriTW0MslhNVCSnio"
-SUPPORT_URL = "https://t.me/Alex_sin_dolor"
+SUPPORT_URL = "[https://t.me/Alex_sin_dolor](https://t.me/Alex_sin_dolor)"
 
 # База программ: ключ должен совпадать с тем, что после ?start= на сайте
 PROGRAMS = {
