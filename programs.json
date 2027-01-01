@@ -100,7 +100,7 @@
     "sha256": "4a5b6c7d8e9f0123456789abcdef0123456789abcdef0123456789abcdef0129",
     "image": "img/asd-cyber-clipboard.jpg",
     "youtube_id": "iIMPAM6YDaA",
-    "telegram_url": "t.me/asd_program_bot",
+    "telegram_url": "https://t.me/asd_program_bot?start=clipboard",
     "features": [
       "Расширенная история буфера обмена",
       "Закрепление важных вкладок и сниппетов",
