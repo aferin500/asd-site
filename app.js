@@ -109,9 +109,6 @@ function createCard(p) {
     .map(f => `<li><span class="feature-check">${SVG_CHECK}</span><span>${f}</span></li>`)
     .join("");
 
-  const sizeText = p.size || "—";
-  const updatedText = p.updated || "2026";
-
   const shaEntries = getShaEntries(p);
   const shaBlocksHtml = shaEntries
     .map(
@@ -146,7 +143,6 @@ function createCard(p) {
     <div class="slot-badge slot-badge-offline">${offlineLabel}</div>
 
     <ul class="slot-features">${featureItems}</ul>
-    <div class="slot-meta">РАЗМЕР: ${sizeText} &nbsp;|&nbsp; ОБНОВЛЕНО: ${updatedText}</div>
 
     <div class="slot-sha-group">${shaBlocksHtml}</div>
 
