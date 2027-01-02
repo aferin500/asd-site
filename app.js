@@ -44,9 +44,23 @@ function showToast(msg) {
 }
 
 function copyText(text) {
+  if (!text || text === "—") {
+    showToast("Хэш ещё не указан");
+    return;
+  }
   navigator.clipboard.writeText(text).then(() => {
     showToast("SHA-256 скопирован в буфер обмена");
   });
+}
+
+function getShaEntries(p) {
+  if (p.sha256_zip !== undefined || p.sha256_exe !== undefined) {
+    return [
+      { label: "SHA-256 (Архив .zip)", value: p.sha256_zip || "—" },
+      { label: "SHA-256 (Установщик .exe)", value: p.sha256_exe || "—" }
+    ];
+  }
+  return [{ label: "SHA-256", value: p.sha256 || "—" }];
 }
 
 function matchFilter(p) {
@@ -98,6 +112,20 @@ function createCard(p) {
   const sizeText = p.size || "—";
   const updatedText = p.updated || "2026";
 
+  const shaEntries = getShaEntries(p);
+  const shaBlocksHtml = shaEntries
+    .map(
+      (entry, idx) => `
+      <div class="sha-item">
+        <div class="sha-item-info">
+          <strong>${entry.label}:</strong>
+          <span class="sha-hash-val" title="${entry.value}">${entry.value}</span>
+        </div>
+        <button class="sha-mini-copy" type="button" data-sha-idx="${idx}">COPY</button>
+      </div>`
+    )
+    .join("");
+
   const card = document.createElement("article");
   card.className = "program-card";
   card.innerHTML = `
@@ -120,11 +148,7 @@ function createCard(p) {
     <ul class="slot-features">${featureItems}</ul>
     <div class="slot-meta">РАЗМЕР: ${sizeText} &nbsp;|&nbsp; ОБНОВЛЕНО: ${updatedText}</div>
 
-    <div class="slot-sha-text" title="${p.sha256}">
-      <strong>SHA-256:</strong>
-      <span class="sha-hash-val">${p.sha256}</span>
-    </div>
-    <button class="slot-sha-copy" type="button">COPY</button>
+    <div class="slot-sha-group">${shaBlocksHtml}</div>
 
     <a class="slot-btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">КУПИТЬ В TELEGRAM</a>
     <button class="slot-btn-info" type="button">ИНФО</button>
@@ -138,7 +162,12 @@ function createCard(p) {
       openVideoModal(p);
     }
   });
-  card.querySelector(".slot-sha-copy").addEventListener("click", () => copyText(p.sha256));
+  card.querySelectorAll(".sha-mini-copy").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const entry = shaEntries[Number(btn.dataset.shaIdx)];
+      if (entry) copyText(entry.value);
+    });
+  });
   card.querySelector(".slot-btn-info").addEventListener("click", () => openModal(p));
   return card;
 }
@@ -170,6 +199,20 @@ function openModal(p) {
 
   const featuresList = (p.features || []).map(f => `<li>${f}</li>`).join("");
 
+  const modalShaEntries = getShaEntries(p);
+  const modalShaHtml = modalShaEntries
+    .map(
+      (entry, idx) => `
+      <div class="modal-sha-box">
+        <div class="modal-sha-info">
+          <strong>${entry.label}:</strong>
+          <span class="modal-sha-val">${entry.value}</span>
+        </div>
+        <button class="modal-sha-copy" type="button" data-modal-sha-idx="${idx}">COPY</button>
+      </div>`
+    )
+    .join("");
+
   modalBody.innerHTML = `
     <h2 class="card-title" style="font-size:22px; margin-bottom:4px;">${p.name} <span class="card-price" style="margin-left:10px;">${p.price}</span></h2>
     <p class="card-subtitle">${p.subtitle}</p>
@@ -180,16 +223,18 @@ function openModal(p) {
     ${videoBlock}
     <p style="font-size:13px; color:#d7eff5; margin-bottom:10px;">${p.full_desc}</p>
     ${featuresList ? `<ul class="modal-features">${featuresList}</ul>` : ""}
-    <div class="sha-row" style="margin-bottom:14px;">
-      <span><strong>SHA-256:</strong> ${p.sha256}</span>
-      <button class="sha-copy" id="modal-copy-sha" type="button">COPY</button>
-    </div>
+    <div class="modal-sha-group">${modalShaHtml}</div>
     <div class="card-actions">
       <a class="btn btn-buy" href="${p.telegram_url}" target="_blank" rel="noopener noreferrer">КУПИТЬ В TELEGRAM</a>
     </div>
   `;
 
-  modalBody.querySelector("#modal-copy-sha").addEventListener("click", () => copyText(p.sha256));
+  modalBody.querySelectorAll(".modal-sha-copy").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const entry = modalShaEntries[Number(btn.dataset.modalShaIdx)];
+      if (entry) copyText(entry.value);
+    });
+  });
   modalOverlay.classList.remove("hidden");
 }
 
